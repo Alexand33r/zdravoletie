@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Local tool settings (machine-specific)
+.claude/
+Claude outputs/
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Node (v2 frontend)
+node_modules/
+.next/
+
+# Centre records: never tracked. See data/README.md.
+data/private/
+
+# Python tooling
+.pytest_cache/
+.ruff_cache/
+
+# Web build output
+web/out/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo

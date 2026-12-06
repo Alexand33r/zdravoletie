@@ -1,0 +1,17 @@
+# Runtime dependencies of the API image.
+# The scientific pins match research/requirements.txt and must move together
+# with it: scikit-learn has to be the version the model was pickled
+# with, and numpy/pandas/pyarrow are the combination the Arrow string crash was
+# resolved on.
+numpy==2.0.2
+pandas==2.2.3
+pyarrow==16.1.0
+scikit-learn==1.8.0
+scipy==1.17.1
+joblib==1.5.3
+shap==0.51.0
+matplotlib==3.10.8
+
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5

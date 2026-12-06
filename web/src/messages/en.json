@@ -1,0 +1,796 @@
+{
+  "meta": {
+    "title": "Zdravoletie: inside a body scanner's age score",
+    "description": "A reverse-engineering study of Anovator's proprietary bodyAge score: a model that approximates it, and the evidence for how far it can be trusted.",
+    "builtOn": "Built on {scans} scans from one centre."
+  },
+  "nav": {
+    "home": "Zdravoletie, home",
+    "primary": "Primary",
+    "report": "Report",
+    "scan": "New scan",
+    "population": "Population",
+    "method": "Method",
+    "about": "About",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "disclaimer": "This tool approximates Anovator's bodyAge score. It is not a clinical measure of biological age, and it is not medical advice.",
+    "origin": "Started as a BSc graduation project in Applied Mathematics at Fontys, with scan data from the Zdravoletie centre in Burgas, Bulgaria.",
+    "pages": "Pages",
+    "served": "What is running",
+    "model": "Model",
+    "heldOutError": "Error on unseen clients",
+    "years": "years",
+    "data": "Client data",
+    "synthetic": "synthetic demo",
+    "clinic": "centre records",
+    "build": "Build",
+    "apiDown": "The model service is not answering right now.",
+    "source": "Source code on GitHub",
+    "credit": "Design and engineering by Alexander Tanev, 2026. Scan measurements by Anovator."
+  },
+  "groups": {
+    "composition": "Body composition",
+    "segmental_fat": "Segmental fat",
+    "segmental_muscle": "Segmental muscle",
+    "dimensions": "Dimensions",
+    "bioimpedance": "Bioimpedance",
+    "posture": "Posture",
+    "fitness": "Fitness tests",
+    "vitals": "Vitals",
+    "anovator_targets": "Targets computed by Anovator",
+    "engineered": "Engineered ratios"
+  },
+  "regions": {
+    "head": "Head",
+    "shoulders": "Shoulders and upper back",
+    "left_arm": "Left arm",
+    "right_arm": "Right arm",
+    "trunk": "Trunk",
+    "waist": "Waist",
+    "hips": "Hips and pelvis",
+    "left_leg": "Left leg",
+    "right_leg": "Right leg"
+  },
+  "errors": {
+    "apiEyebrow": "Service unavailable",
+    "apiTitle": "The model service is not answering",
+    "apiBody": "Reports and charts are read from the API. Try again in a minute.",
+    "notFoundTitle": "Nothing at this address",
+    "notFoundBody": "The page may have moved, or the client id is not in this population.",
+    "home": "Back to the start",
+    "errorEyebrow": "Something broke",
+    "errorTitle": "This page could not be shown",
+    "errorBody": "The error has been logged. Trying again usually works.",
+    "retry": "Try again",
+    "request": {
+      "network": "The request did not reach the service. Check the connection and try again.",
+      "tooLarge": "The request is too large for the service.",
+      "invalid": "The service did not accept these values. Check them and try again.",
+      "rateLimited": "Too many requests from this address. {seconds, plural, =0 {Try again shortly.} one {Try again in # second.} other {Try again in # seconds.}}",
+      "busy": "The model is busy. {seconds, plural, =0 {Try again shortly.} one {Try again in # second.} other {Try again in # seconds.}}",
+      "server": "The service failed on its side. Try again in a minute.",
+      "other": "The service refused the request."
+    }
+  },
+  "report": {
+    "back": "All clients",
+    "eyebrow": "Individual report",
+    "client": "Client",
+    "sex": {
+      "F": "Female",
+      "M": "Male"
+    },
+    "age": "age {age}",
+    "scanOf": "scan of {date}",
+    "undated": "an unknown date",
+    "syntheticNotice": "Synthetic demo client. No real person's scan is shown.",
+    "inSampleNotice": "This scan was part of the training data, so the estimate is closer than it would be for a new client.",
+    "yearsShort": "y",
+    "dial": {
+      "title": "Estimated age gap",
+      "description": "The estimate is {gap} years. With the typical error it spans {low} to {high} years.",
+      "unit": "years",
+      "younger": "scores younger",
+      "older": "scores older",
+      "bandLegend": "Band: typical error of {error} years either side",
+      "baselineLegend": "Measured scan",
+      "rangeLegend": "Likely between {low} and {high} years",
+      "rangeDescription": "The estimate is {gap} years. It is likely between {low} and {high} years.",
+      "rangeNote": "In testing on clients the model had not seen, {coverage}% of scans fell inside a range this wide; {coded}% for clients with a client code.",
+      "farOutside": "Far outside the study's range: {inputs}. The {level}% range does not apply to this scan."
+    },
+    "headline": {
+      "above": "About {years} years above their real age, by Anovator's scoring",
+      "below": "About {years} years below their real age, by Anovator's scoring",
+      "level": "In line with their real age, by Anovator's scoring",
+      "caveat": "This is the surrogate model's estimate of the score the scanner would report. It describes how the score behaves, not the person's health."
+    },
+    "facts": {
+      "bodyAge": "Estimated bodyAge",
+      "bodyAgeHint": "at age {age}",
+      "percentile": "Higher than",
+      "percentileHint": "of the {count, plural, one {# scan} other {# scans}} in this population",
+      "error": "Typical error",
+      "errorHint": "on unseen clients",
+      "imputed": "Filled with training medians",
+      "imputedHint": "of {total} inputs",
+      "unknown": "unknown",
+      "bodyAgeRangeHint": "at age {age}, likely {low} to {high}"
+    },
+    "history": {
+      "eyebrow": "Scan history",
+      "title": "{count, plural, one {# scan} other {# scans}} on record",
+      "note": "Select a scan to open its report. Differences smaller than the band are within the model's error.",
+      "chartTitle": "Estimated age gap by scan date",
+      "chartDescription": "Line chart of the estimated age gap for each scan of this client.",
+      "band": "Band: typical error of {error} years either side",
+      "scanNumber": "Scan {index}"
+    },
+    "top": {
+      "title": "The three inputs that move this estimate most"
+    },
+    "drivers": {
+      "eyebrow": "Contributions",
+      "full": "Full breakdown",
+      "title": "What moves the estimate",
+      "titleScenario": "What moves the scenario estimate",
+      "lede": "Each bar is one input's SHAP value: how far it pushes this estimate away from the model's average, in years. Select a row to keep it highlighted.",
+      "showTop": "Rows shown",
+      "top": "Top {count}",
+      "base": "Model average",
+      "estimate": "This scan",
+      "estimateScenario": "Scenario",
+      "raises": "Raises the estimate",
+      "lowers": "Lowers it",
+      "imputed": "median",
+      "other": "{count, plural, one {# other input} other {# other inputs, net}}",
+      "axis": "years relative to chronological age",
+      "pinHint": "Select to keep highlighted"
+    },
+    "body": {
+      "title": "Where it was measured",
+      "chartTitle": "Net contribution by body region",
+      "whole": "Not tied to a region",
+      "hint": "Hover a region to see its inputs."
+    },
+    "inputs": {
+      "eyebrow": "Table view",
+      "title": "All {count} model inputs",
+      "note": "Values are what the model received after missing measurements were filled with training medians.",
+      "scenarioNote": "Showing the scenario's values and contributions.",
+      "caption": "Model inputs with their values and contributions",
+      "input": "Input",
+      "value": "Value",
+      "contribution": "Contribution (years)",
+      "remarks": "Notes",
+      "imputed": "median"
+    },
+    "whatIf": {
+      "eyebrow": "Scenario",
+      "title": "Change these inputs",
+      "open": "Try a scenario",
+      "close": "Close",
+      "active": "The estimate shown is a scenario.",
+      "restore": "Return to the measured scan",
+      "reset": "Reset",
+      "add": "Add another input…",
+      "error": "The scenario could not be computed: {message}",
+      "resultLabel": "Scenario estimate",
+      "years": "years",
+      "noChange": "no change",
+      "delta": "{delta} against the measured scan",
+      "noChangeWhy": "The model is a forest of decision trees. A change this size does not cross any of their thresholds.",
+      "linked": "Also updated:",
+      "more": "and {count} more",
+      "outOfRange": "Outside the range seen in the study data: {inputs}. Treat the estimate with extra care.",
+      "computing": "Computing…",
+      "idle": "Move a slider to see how the estimate responds.",
+      "caveat": "A scenario changes the inputs you set and the ones tied to them (BMI, waist-to-hip ratio, segmental values). Targets that Anovator computes itself stay fixed, because their formulas are not public. This shows how sensitive the surrogate model is, not what the scanner would report after a real change.",
+      "waking": "Starting the model, this can take up to 30 seconds",
+      "range": "Likely between {low} and {high} years",
+      "rangeNotApplicable": "The {level}% range does not apply to this scan."
+    },
+    "export": {
+      "open": "Export PDF",
+      "title": "Export this report",
+      "description": "One page, in the language of this page.",
+      "contains": {
+        "summary": "Estimated age gap and position in the population",
+        "contributions": "The ten largest contributions",
+        "distribution": "Population distribution with this scan marked"
+      },
+      "label": "Label printed on the report",
+      "labelHint": "The label is sent to the server to draw the page. It is not stored.",
+      "error": "The PDF could not be generated: {message}",
+      "cancel": "Cancel",
+      "working": "Generating…",
+      "download": "Download PDF"
+    },
+    "list": {
+      "metaTitle": "Reports",
+      "metaDescription": "Individual reports: the estimate, what moves it, and how it responds to change.",
+      "eyebrow": "Individual report",
+      "title": "Pick a client",
+      "lede": "{count, plural, one {# synthetic client stands} other {# synthetic clients stand}} in for the centre's records. Open one to see the estimate, what moves it, and how it responds to change.",
+      "ledePrivate": "Clients appear under opaque ids. Open one to see the estimate, what moves it, and how it responds to change.",
+      "sortLabel": "Sort by",
+      "sort": {
+        "number": "Number",
+        "gap": "Age gap",
+        "scans": "Scans"
+      },
+      "sexLabel": "Sex",
+      "sex": {
+        "all": "All"
+      },
+      "find": "Find",
+      "showing": "{count} of {total, plural, one {# client} other {# clients}}",
+      "scans": "{count, plural, one {# scan} other {# scans}}",
+      "last": "last {date}",
+      "change": "{change} since first",
+      "none": "No client matches."
+    }
+  },
+  "population": {
+    "metaTitle": "Population",
+    "eyebrow": "Population view",
+    "title": "Every scan at once",
+    "lede": "{scans} synthetic scans from {clients} synthetic clients. Select a group of scans, colour the points by any model input, and open any scan's report.",
+    "ledePrivate": "{scans} scans from {clients} clients. Select a group of scans, colour the points by any model input, and open any scan's report.",
+    "colorBy": "Colour by",
+    "colorNone": "Nothing",
+    "colorError": "The values for this input could not be loaded.",
+    "sex": "Sex",
+    "tools": "Selection tools",
+    "all": "All",
+    "selectWith": "Select with",
+    "brush": "Rectangle",
+    "lasso": "Lasso",
+    "zoomIn": "Zoom to selection",
+    "zoomReset": "Reset zoom",
+    "clear": "Clear selection",
+    "scatterTitle": "Age against estimated age gap",
+    "scatterDescription": "Scatter plot. Each dot is one scan, placed by the client's age and the estimated age gap.",
+    "hint": "Drag to select. Click a dot to open its report.",
+    "hintTouch": "Tap a dot to see its scan. Tap a bar in the distribution to select a group.",
+    "xAxis": "Age (years)",
+    "yAxis": "Estimated age gap (years)",
+    "missing": "not measured",
+    "open": "Open report",
+    "legendDefault": "{count, plural, one {# scan} other {# scans}} shown",
+    "selectionTitle": "Selected scans",
+    "allTitle": "All scans shown",
+    "stat": {
+      "count": "Scans",
+      "mean": "Mean gap",
+      "median": "Median gap",
+      "above": "Scored older"
+    },
+    "histogramTitle": "Distribution of the estimated gap",
+    "histogramDescription": "Histogram of the estimated age gap. Select a bar to pick the scans in it.",
+    "scans": "{count, plural, one {# scan} other {# scans}}",
+    "selected": "{count} selected",
+    "binRange": "{low} to {high}",
+    "importance": {
+      "eyebrow": "Across the study data",
+      "title": "Inputs the model leans on most",
+      "body": "Mean absolute SHAP value over the {count} scans from the centre that the model was trained on. It is an aggregate, so it can be shown without showing any scan. Pick an input to colour the chart by it.",
+      "caveat": "The second input on the list is a target that Anovator computes from the other measurements. The model is partly learning the scanner's own arithmetic back from its outputs.",
+      "pick": "Colour the chart by {label}",
+      "unit": "mean absolute contribution, years"
+    },
+    "table": {
+      "eyebrow": "Table view",
+      "title": "{count, plural, one {# scan} other {# scans}} as a table",
+      "sex": "Sex"
+    },
+    "atMost": "{value} or less",
+    "atLeast": "{value} or more",
+    "sentinel": {
+      "notMeasured": "{value} (scanner: not measured)",
+      "notComputed": "{value} (scanner: not computed)"
+    }
+  },
+  "scan": {
+    "metaTitle": "New scan",
+    "eyebrow": "New scan",
+    "title": "Score a scan that is not on record",
+    "lede": "Type in the measurements from an Anovator printout, or drop the export file. The result uses the same report as a stored scan.",
+    "sourceLabel": "How to enter the scan",
+    "source": {
+      "manual": "Enter by hand",
+      "csv": "Upload a CSV"
+    },
+    "manualLabel": "Entered by hand",
+    "errors": {
+      "predict": "The scan could not be scored: {message}"
+    },
+    "manual": {
+      "progress": "Steps",
+      "steps": {
+        "basic_info": "Basics",
+        "body_composition": "Composition",
+        "posture_risk": "Posture",
+        "review": "Review"
+      },
+      "titles": {
+        "basic_info": "Who was scanned",
+        "body_composition": "Body composition",
+        "posture_risk": "Posture grades",
+        "review": "Check before scoring"
+      },
+      "help": {
+        "basic_info": "Age is not a model input. It is only used to turn the age gap into an estimated bodyAge.",
+        "body_composition": "Fat and muscle are shares of body weight in percent. The segment values are in kilograms. Waist and hips give the ratio that the model leans on most.",
+        "posture_risk": "Grades from the camera part of the scan. About a third of scans in the study have none; the model then uses the training medians.",
+        "review": "Everything not listed here is filled with the median of the training scans."
+      },
+      "sex": "Sex",
+      "age": "Age",
+      "ageHint": "optional",
+      "years": "years",
+      "optional": "optional",
+      "typical": "typical {low} to {high}",
+      "noPosture": "Posture was not scanned",
+      "notGiven": "not given",
+      "fromMedian": "training median",
+      "back": "Back",
+      "next": "Continue",
+      "submit": "Score this scan",
+      "reset": "Start over",
+      "working": "Scoring…",
+      "errors": {
+        "required": "This one is needed.",
+        "number": "Enter a number.",
+        "range": "Between {min} and {max}."
+      },
+      "coverage": {
+        "eyebrow": "Coverage",
+        "title": "model inputs supplied",
+        "body": "{rest, plural, =0 {None are left to fill in.} one {The other one is filled with its training median.} other {The other # are filled with training medians.}} The fewer you supply, the closer the estimate sits to the average scan."
+      }
+    },
+    "csv": {
+      "title": "Upload an Anovator export",
+      "privacy": "The file is read in your browser. Only the model inputs of the row you pick are sent for scoring. Names, emails and any other columns stay on your machine.",
+      "template": "Download a template",
+      "drop": "Drop a CSV here, or select to choose a file",
+      "replace": "Select to replace",
+      "limits": "One row per scan, up to 2 MB",
+      "found": {
+        "rows": "Rows",
+        "recognised": "Columns used",
+        "imputed": "Inputs filled in",
+        "ignored": "Columns ignored"
+      },
+      "missingTitle": "These columns are needed and were not found:",
+      "imputedSummary": "{count, plural, one {# input} other {# inputs}} will use the training median",
+      "ignoredSummary": "{count, plural, one {# column is not a model input} other {# columns are not model inputs}}",
+      "pick": "Pick a row to score",
+      "row": "Row",
+      "otherRow": "Or enter a row number, 1 to {count}:",
+      "rowLabel": "Row {row} of {file}",
+      "submit": "Score row {row}",
+      "working": "Scoring…",
+      "errors": {
+        "type": "That is not a CSV file.",
+        "size": "The file is larger than 2 MB.",
+        "empty": "The file has no rows or no header.",
+        "rows": "The file has more than {max} rows.",
+        "parse": "The file could not be read as CSV.",
+        "fields": "{count, plural, one {Row {rows} has} other {Rows {rows}{more, plural, =0 {} other { and # more}} have}} a different number of values than the header. Fix the file and upload it again.",
+        "quotes": "A quoted value is not closed properly near row {row}. Fix the file and upload it again.",
+        "check": "The columns could not be checked: {message}",
+        "sex": "This row has no usable value in the sex column. Use F or M."
+      }
+    },
+    "result": {
+      "eyebrow": "Result",
+      "title": "New scan",
+      "clear": "Clear result",
+      "imputed": "{count, plural, one {# of {total} model inputs was} other {# of {total} model inputs were}} filled with training medians.",
+      "completed": "Computed from what you entered: {inputs}.",
+      "warnings": "Outside the range seen in the study data: {inputs}."
+    }
+  },
+  "staff": {
+    "metaTitle": "Staff",
+    "eyebrow": "Staff",
+    "title": "Open a scan from its Anovator link",
+    "lede": "Paste the report link a client received after a scan. The scan is read from Anovator, explained here, and not stored.",
+    "footerLink": "Staff",
+    "checking": "Checking the session…",
+    "disabled": "Staff access is not set up on this server.",
+    "signOut": "Sign out",
+    "login": {
+      "title": "Sign in",
+      "password": "Password",
+      "submit": "Sign in",
+      "working": "Signing in…",
+      "wrong": "Wrong password."
+    },
+    "link": {
+      "title": "Report link",
+      "label": "Anovator report link or scan id",
+      "hint": "Only the scan id is passed on. Names, contact details and photos are dropped on the server and never reach this page.",
+      "submit": "Open the scan",
+      "working": "Reading the scan…"
+    },
+    "errors": {
+      "expired": "The session has ended. Sign in again.",
+      "badLink": "This link could not be used. Check that it is an Anovator report link and that the scan has body composition values.",
+      "notFound": "Anovator has no scan under this id.",
+      "vendor": "Anovator did not answer, or sent something that is not a scan. Try again in a minute."
+    },
+    "result": {
+      "eyebrow": "Scan from link",
+      "title": "Scan of {date}",
+      "titleUndated": "Scan from link",
+      "clear": "Close the scan",
+      "real": "This is a real person's scan. It stays in this browser tab until you close it or leave the page.",
+      "printed": "Anovator printed a bodyAge of {bodyAge} at age {age}, which is {gap} years against the real age.",
+      "printedNoAge": "Anovator printed a bodyAge of {bodyAge}. The scan carries no age, so no gap can be shown.",
+      "estimate": "The model's estimate for the same scan is {gap} years. That is {difference} years from the printed score, with a typical error of {error}.",
+      "pdfLabel": "Scan of {date}",
+      "inTraining": "This scan is from the period the model was trained on (May 2024 to January 2026) and may be one of the training scans. If it is, the estimate is closer to Anovator's score than it would be for a new scan: the model has seen the answer."
+    }
+  },
+  "method": {
+    "metaTitle": "Method",
+    "eyebrow": "Method",
+    "title": "What the evidence supports",
+    "lede": "The model approximates the score with a typical error of about two and a half years on unseen clients. On most splits that is lower than the error of the average for everyone, but the model explains little of the variation.",
+    "headline": {
+      "title": "Typical error on unseen clients, model by model",
+      "chartTitle": "MAE with its 95% confidence interval for each model",
+      "chartDescription": "Means with 95% confidence intervals for five models."
+    },
+    "showData": "Show the data",
+    "table": {
+      "caption": "Table: {title}",
+      "model": "Model",
+      "group": "Feature group",
+      "cell": "{mean} ({low} to {high})",
+      "note": "Mean over the splits, with the 95% confidence interval in brackets."
+    },
+    "protocol": {
+      "title": "Protocol",
+      "data": {
+        "label": "Data",
+        "body": "{scans} scans from one centre, 2024 to 2026, in {groups} groups: {coded} coded clients and one group holding the {unknown} scans that carry no client code."
+      },
+      "target": {
+        "label": "Target",
+        "body": "The age gap: Anovator's bodyAge minus chronological age, in years."
+      },
+      "splits": {
+        "label": "Splits",
+        "body": "{splits} repeated group shuffle splits. {held}% of the groups are set aside for testing each time, so a client never sits on both sides."
+      },
+      "metrics": {
+        "label": "Metrics",
+        "body": "MAE, RMSE and R², reported as the mean over the splits with a 95% confidence interval. The interval is the corrected resampled t of Nadeau and Bengio: the splits share most of their training scans, so it is wider than one that treats them as independent."
+      },
+      "tests": {
+        "label": "Tests",
+        "body": "Paired t-tests on per-split scores, corrected for the overlap between splits (Nadeau and Bengio), with Bonferroni correction. Adjusted p-values are compared with {alpha}. The thesis used paired Wilcoxon tests, which treat the splits as independent; their p-values are kept for reference."
+      },
+      "seed": {
+        "label": "Reproducibility",
+        "body": "One fixed seed (42) for every stochastic step. scikit-learn {sklearn}."
+      }
+    },
+    "metricLabel": "Metric",
+    "metric": {
+      "MAE": "MAE",
+      "RMSE": "RMSE",
+      "R2": "R²"
+    },
+    "metricHelp": {
+      "MAE": "Mean absolute error in years. Lower is better.",
+      "RMSE": "Root mean squared error in years. Lower is better.",
+      "R2": "Share of variance explained, against each test set's own average, which is worked out from the answers. Zero is what that average scores."
+    },
+    "axis": {
+      "MAE": "mean absolute error (years)",
+      "RMSE": "root mean squared error (years)",
+      "R2": "R² on unseen clients"
+    },
+    "tags": {
+      "served": "served",
+      "thesis": "thesis best"
+    },
+    "models": {
+      "RandomForest": "Random forest",
+      "HistGradientBoosting": "Histogram gradient boosting",
+      "GradientBoosting": "Gradient boosting",
+      "Ridge": "Ridge regression",
+      "SVR": "Support vector regression"
+    },
+    "modelsShort": {
+      "RandomForest": "RF",
+      "HistGradientBoosting": "HGB",
+      "GradientBoosting": "GB",
+      "Ridge": "Ridge",
+      "SVR": "SVR"
+    },
+    "split": "Split {split}, {count, plural, one {# test scan} other {# test scans}}",
+    "mean": "mean",
+    "legend": {
+      "fold": "one split",
+      "mean": "mean with 95% confidence interval"
+    },
+    "interval": "95% CI {low} to {high}",
+    "inputs": "{count, plural, one {# input} other {# inputs}}",
+    "exp1": {
+      "eyebrow": "Experiment 1",
+      "title": "The five models cannot be told apart",
+      "body": "Each dot is one split. The five means sit within {spread} of each other, while the splits of a single model ({model}) range from {low} to {high}. Which clients land in the test set matters far more than which model is fitted.",
+      "bodyR2": "Measured against each test set's own average, R² is below zero for every model. That average is worked out from the very answers being estimated, so no model could know it in advance. The means differ by {spread}; the splits of {model} alone range from {low} to {high}.",
+      "hover": "Hover a dot to follow that split across the models.",
+      "served": "The app serves the random forest (MAE {served}). The thesis names histogram gradient boosting as its best model ({thesis}). The difference is {difference} years and {significant, select, true {is significant} other {is not significant}} (adjusted p {p}).",
+      "zero": "each test set's own average",
+      "chartTitle": "{metric} per split for each model",
+      "chartDescription": "Strip plot. One row per model, one dot per cross-validation split, with the mean and its 95% confidence interval.",
+      "tableTitle": "{metric} for each model",
+      "baselineError": "The dashed line is the average for everyone, taken from each split's training data ({metric} {baseline}). {model} has the lower {metric} on {better} of {splits} splits, which overlap. The {hard} splits whose unseen clients are all scans without a client code are the hardest, and on those the average for everyone does better.",
+      "baselineR2": "Against the average for everyone from the training data, which uses none of the test answers, {model} has an R² of {r2} (95% CI {low} to {high}): it explains little of the variation.{includesZero, select, true { The interval includes zero, so an advantage over the average for everyone is not established at this sample size.} other {}} On the {hard} splits whose unseen clients are all scans without a client code, R² is below zero even then.",
+      "baseline": "the average for everyone (training data)",
+      "chartBaseline": "A dashed line marks the average for everyone (training data), at {baseline}."
+    },
+    "sig": {
+      "eyebrow": "Pairwise tests",
+      "titleNone": "No pair of models differs",
+      "titleSome": "{count, plural, one {# pair differs} other {# pairs differ}}",
+      "body": "Bonferroni-adjusted p-values from paired t-tests on {metric}, corrected for the overlap between splits. The threshold is {alpha}. Each cell's note also gives the thesis' Wilcoxon result.",
+      "noteNone": "With thirty splits the test has little power, so this only says that no difference was found. It does not say the models are equal.",
+      "noteSome": "The other pairs show no detectable difference. With thirty splits the test has little power, so that only says none was found. It does not say those models are equal.",
+      "pair": "{a} and {b}: adjusted p {p}",
+      "caption": "Adjusted p-values for each pair of models on {metric}",
+      "cell": "raw p = {raw}, adjusted p = {adjusted}; thesis, Wilcoxon: adjusted p = {thesis}",
+      "legendNo": "not significant",
+      "legendYes": "significant after correction"
+    },
+    "exp2": {
+      "eyebrow": "Experiment 2",
+      "title": "Synthetic scans lower the mean error, but no difference holds up",
+      "body": "A Gaussian mixture was fitted to the scans and sampled a thousand times. A teacher model gave the samples their labels. Every model was then trained three ways and tested on real scans it had not seen.",
+      "findings": "{count, plural, one {# of {total} comparisons on {metric} is} other {# of {total} comparisons on {metric} are}} significant after correction.",
+      "chartTitle": "{metric} by training data for each model",
+      "chartDescription": "Means with 95% confidence intervals for three training regimes per model.",
+      "caveatTitle": "Read this with care.",
+      "caveat": "The mixture and the teacher model were fitted on all {scans} scans, including the clients set aside in each split. The synthetic rows therefore carry information about the test clients into training, and the gain cannot be separated from that leak. A clean run would fit both inside each training fold."
+    },
+    "regimes": {
+      "RealOnly": "real scans only",
+      "RealPlusSynth": "real plus synthetic",
+      "SynthOnly": "synthetic only"
+    },
+    "exp3": {
+      "eyebrow": "Experiment 3",
+      "title": "More measurements, same error",
+      "body": "Feature groups were added one after another and evaluated with {model}. The 63 anthropometric and metabolic inputs alone do as well as all 88.",
+      "findings": "{count, plural, =0 {None of the six comparisons is significant.} one {One of the six comparisons is significant.} other {# of the six comparisons are significant.}} Bioimpedance, posture grades and joint angles add nothing measurable at this sample size.",
+      "chartTitle": "{metric} by feature group",
+      "chartDescription": "Means with 95% confidence intervals for four cumulative feature groups."
+    },
+    "groups": {
+      "G1_AnthroMetabolic": "Anthropometric and metabolic",
+      "G2_+Bioimpedance": "plus bioimpedance",
+      "G3_+PosturalRisk": "plus posture grades",
+      "G4_+JointAngles": "plus joint angles"
+    },
+    "next": {
+      "title": "What would change the picture",
+      "body": "A follow-up in the summer of 2026 looked at collinearity, LASSO selection and nested hyperparameter tuning. It ended in the same place: the limit is the number of scans and of distinct clients, not the model. More scans from more clients would change the picture. Another model would not.",
+      "cta": "Read the limitations"
+    },
+    "ranges": {
+      "title": "How the ranges are made",
+      "what": "Each estimate comes with a range: for 9 in 10 scans of clients the model has not seen, the score is meant to fall within about {half} years either side of the estimate. Every range is equally wide; only its centre moves.",
+      "measured": "Measured on clients left out of the calibration, {coverage}% of scans fell inside their range (95% interval {low} to {high}%). For the {coded} clients with a client code, the conservative figure, it was {codedCoverage}% ({codedLow} to {codedHigh}%).",
+      "eighty": "A narrower range, plus and minus {half} years, held {coverage}% of scans but only {coded}% for clients with a client code, short of 80%. The site does not show it.",
+      "wide": "The ranges are wide because the data is small: {scans} scans. Built the same way around the average for everyone, without the model, the range is {baseline} years wide; the model's is {width}.",
+      "how": "Method: grouped cross-conformal prediction. The model was refitted on part of the data many times, and the range is set from how far it missed the scans it had not been fitted on.",
+      "groups": "The error figures on this page set the {unknown} scans without a client code aside as one block, so they always land on the same side of a split. The ranges treat each of those scans as its own group."
+    }
+  },
+  "about": {
+    "metaTitle": "About",
+    "eyebrow": "About",
+    "title": "How a scan becomes an age",
+    "lede": "Anovator scanners print a number called bodyAge. The formula behind it is not published. This project fits a model that approximates the number from the scanner's own measurements, then looks inside the model.",
+    "explainer": {
+      "diagramTitle": "Diagram of the path from a scan to an age gap",
+      "steps": "From a scan to an age gap in four steps",
+      "votes": "one mark per tree",
+      "mean": "the estimate",
+      "band": "typical error on unseen clients",
+      "scan": {
+        "title": "The scanner measures a body",
+        "body": "Electrodes send a weak current through the arms, legs and trunk to estimate fat, muscle and water. A camera measures lengths, circumferences and posture. Out comes a table of more than a hundred fields, and one headline number: bodyAge."
+      },
+      "inputs": {
+        "title": "{features} of those fields become inputs",
+        "body": "Fields that identify a person, and the score itself, are left out. What remains falls into ten groups. Five inputs are ratios engineered from others. Ten are targets the scanner computes itself, such as a daily aerobic goal in kilocalories."
+      },
+      "model": {
+        "title": "{trees} trees vote",
+        "body": "A random forest was trained to predict the age gap: bodyAge minus the client's real age. Each tree asks a short series of yes-or-no questions about the inputs and returns a number of years. The trees were grown on different random samples of the scans, so they disagree."
+      },
+      "gap": {
+        "title": "The average is the estimate",
+        "body": "The forest's answer is the mean of its trees. SHAP values then split that answer among the inputs, which is what the report page draws. The typical error on unseen clients and a range calibrated on them are shown next to every estimate, because the point alone says too little."
+      }
+    },
+    "limits": {
+      "eyebrow": "Limitations",
+      "title": "What this is not",
+      "all": "All {count} limits",
+      "copy": {
+        "title": "It copies a score. It does not measure health.",
+        "body": "bodyAge is a commercial composite with an undisclosed formula. It has not been validated against illness or mortality. A gap of +3 means the model expects the scanner to print an age three years above the real one. It does not mean the body is three years older."
+      },
+      "generalise": {
+        "title": "It explains little of the variation.",
+        "body": "Across {splits} splits that set whole clients aside, the model's typical error is lower than that of the average for everyone on {better} of them (the splits overlap), and its R² against that average is {r2} (95% CI {r2Low} to {r2High}).{includesZero, select, true { The interval includes zero, so an advantage over the average for everyone is not established at this sample size.} other {}} The {hard} splits where the unseen clients are all scans without a client code are the hardest: there the average for everyone does better."
+      },
+      "error": {
+        "title": "The typical error is about {mae} years.",
+        "body": "Mean absolute error on unseen clients is {mae} years (95% CI {maeLow} to {maeHigh}). Most age gaps in the data are smaller than that, so two estimates a year apart cannot be told apart. It is a typical error, not a bound: 9 in 10 scans fall within about {range} years either side of the estimate."
+      },
+      "sample": {
+        "title": "{scans} scans from one centre.",
+        "body": "They form {groups} groups for cross-validation. One of those groups holds the {unknown} scans that carry no client code, which may be many people or few. Nothing is known about how the model behaves on another scanner, centre or population."
+      },
+      "circular": {
+        "title": "Part of what it learns is the scanner's own arithmetic.",
+        "body": "Several of the strongest inputs are targets that Anovator derives from the other measurements. They are useful for approximating the score and say nothing new about the person."
+      },
+      "encoding": {
+        "title": "Some inputs carry known quirks.",
+        "body": "Two fitness fields use −1 for \"not computed\" and the model reads that as a number. Five vital signs are missing in about nine scans out of ten and are filled with medians. Both are left as they were when the model was trained, so that what is served matches what was evaluated."
+      },
+      "insample": {
+        "title": "Scans it was trained on look better than they should.",
+        "body": "For the centre's own records the model has already seen the answer, and its error there is less than half the figure for unseen clients. The public demo avoids the issue by showing synthetic clients only."
+      },
+      "advice": {
+        "title": "It is not medical advice.",
+        "body": "It is a research prototype for understanding how one device scores people. It should not be used to assess, diagnose or advise anyone."
+      }
+    },
+    "data": {
+      "eyebrow": "Data in this demo",
+      "title": "No real person appears here",
+      "body": "Every client on this site is synthetic: sampled from a Gaussian mixture fitted to the study data, then checked against its ranges. The centre's records are not published. Only aggregates derived from them are: per-input medians, quantiles and mean SHAP values. The one exception is the staff area, where the centre can open a single scan from its Anovator link. That scan is shown to the signed-in member of staff and is not stored."
+    },
+    "origin": {
+      "eyebrow": "Where it comes from",
+      "title": "A graduation project, continued",
+      "body": "The work began as a BSc thesis in Applied Mathematics at Fontys University of Applied Sciences, with the Zdravoletie centre in Burgas as the partner. The thesis compared five models, tested synthetic augmentation and measured which groups of inputs matter. This site is the same model behind a new interface.",
+      "cta": "See the experiments"
+    }
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Reverse engineering a proprietary score",
+      "title": "Inside a body scanner's age score",
+      "lede": "Anovator scanners print a number called bodyAge. Nobody outside the company knows the formula. This is a model that approximates it from the scanner's own measurements, with the evidence for how far it can be trusted.",
+      "primary": "Open a report",
+      "secondary": "See the evidence",
+      "years": "years",
+      "importance": "{value} years on average",
+      "stats": {
+        "error": "typical error on unseen clients",
+        "interval": "95% confidence interval {low} to {high} years",
+        "how": "How this is measured"
+      },
+      "panel": {
+        "close": "Close",
+        "rank": "Input {rank} of {total} by influence",
+        "importance": "Mean contribution",
+        "group": "Group",
+        "cta": "Colour the population by this input",
+        "origin": {
+          "anovator_computed": "A target the scanner computes from the other measurements, not something it measures.",
+          "engineered": "A ratio engineered from other inputs in the thesis pipeline."
+        },
+        "client": "Client {client}"
+      },
+      "control": "Step through the {count} inputs",
+      "card": {
+        "rank": "{rank} of {total}",
+        "rankClient": "{rank} of {total} for client {client}",
+        "value": "Value for client {client}: {value}",
+        "raises": "Raises the estimate by {value} years",
+        "lowers": "Lowers the estimate by {value} years",
+        "contribution": "Contribution for client {client}: {value} years"
+      },
+      "caption": {
+        "views": "View of the helix",
+        "viewGlobal": "Average across the study data",
+        "viewClient": "One synthetic demo client",
+        "whatGlobal": "Each rung is one input. Its length is the input's mean absolute contribution to the estimate, in years, over the {scans} study scans (mean absolute SHAP value).",
+        "whatClient": "Each rung is one input. Its length is how many years it adds to or takes from the estimate for client {client}, latest scan.",
+        "honesty": "As the model that approximates the score sees it, on synthetic data. Not the scanner's formula.",
+        "raises": "raises the estimate",
+        "lowers": "lowers the estimate",
+        "list": "View as a list"
+      },
+      "measure": {
+        "title": "How the typical error is measured",
+        "model": "This model",
+        "everyone": "The average for everyone",
+        "axis": "typical error on unseen clients (years)",
+        "interval": "95% confidence interval {low} to {high}",
+        "chartTitle": "Typical error on unseen clients, with 95% confidence intervals",
+        "chartModel": "This model: {mean} years, 95% confidence interval {low} to {high}.",
+        "chartEveryone": "The average for everyone: {mean} years, 95% confidence interval {low} to {high}.",
+        "trained": "The model is trained {splits} times. Each time about a fifth of the client groups are set aside for testing, so it never sees their scans.",
+        "misses": "On those clients it misses the score by {mae} years on average.",
+        "baseline": "The average for everyone (training data) misses by {baseline} years. The model does better on {better} of {splits} splits{includesZero, select, true {, but no advantage is established} other {}}.",
+        "bound": "It is not a bound: 9 in 10 scans fall within about {range} years either side of the estimate.",
+        "open": "Open the method"
+      }
+    },
+    "numbers": {
+      "eyebrow": "Before anything else",
+      "title": "A typical error of about two and a half years, and little of the variation explained",
+      "years": "years",
+      "scans": "scans",
+      "error": {
+        "title": "Typical error",
+        "detail": "Mean absolute error on unseen clients, 95% confidence interval {low} to {high}. It is not a bound: 9 in 10 scans fall within about {range} years either side of the estimate."
+      },
+      "r2": {
+        "title": "Explains little of the variation",
+        "detail": "R² against the average for everyone (training data).{includesZero, select, true { The 95% interval includes zero: no advantage over that average is established.} other {}} Lower typical error than that average on {better} of {splits} overlapping splits of unseen clients."
+      },
+      "sample": {
+        "title": "One centre, one scanner",
+        "detail": "{groups} groups for cross-validation. One of them holds {unknown} scans with no client code."
+      }
+    },
+    "paths": {
+      "title": "More",
+      "report": {
+        "title": "Open a report",
+        "body": "One client at a time: the estimate, what moves it, and a scenario you can change.",
+        "cta": "Reports"
+      },
+      "method": {
+        "title": "Check the evidence",
+        "body": "Five models, thirty splits and paired tests, plus one experiment that does not hold up.",
+        "cta": "Method"
+      },
+      "population": {
+        "title": "See every scan",
+        "body": "All synthetic scans by age and estimated gap, coloured by any input.",
+        "cta": "Population"
+      }
+    },
+    "top": {
+      "title": "The five inputs that move the score most",
+      "note": "Mean absolute contribution in years, over the {scans} study scans. Select one to colour the population by it."
+    },
+    "list": {
+      "summary": "View as a list",
+      "note": "All {count} inputs, ranked by mean contribution over the {scans} study scans.",
+      "client": "Beside each, the value and contribution on the latest scan of synthetic demo client {client}. This is how the model that approximates the score sees that scan, not the scanner's formula.",
+      "open": "Open the report for client {client}",
+      "importance": "Mean contribution",
+      "value": "Value",
+      "contribution": "Client {client}",
+      "srImportance": "mean contribution, years:",
+      "srValue": "value for client {client}:",
+      "srContribution": "contribution for client {client}, years:",
+      "unit": "Contributions are in years. Values are in each input's own unit."
+    }
+  }
+}

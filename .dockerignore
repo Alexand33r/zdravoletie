@@ -1,0 +1,12 @@
+# The API image copies an explicit list of paths; this keeps the build context small
+# and guarantees centre records can never enter an image.
+*
+!api
+!core
+!models
+!results/*.csv
+!data/demo_population.csv
+api/tests
+**/__pycache__
+**/*.pyc
+data/private

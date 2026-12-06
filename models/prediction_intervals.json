@@ -1,0 +1,198 @@
+{
+ "description": "Conformal prediction intervals for the age gap around the served model's estimate, and their coverage measured on clients the calibration never saw. Aggregates only.",
+ "method": {
+  "name": "grouped cross-conformal, absolute residuals",
+  "served_interval": "served estimate plus and minus half_width; the same width for every scan",
+  "groups": "one group per coded client; one group per scan without a client code",
+  "conformity_score": "absolute out-of-fold residual of the refitted served pipeline, averaged per scan over 10 repeats of grouped 10-fold cross-validation: one score per scan, n = 158",
+  "quantile": "the ceil((n + 1) * level)-th smallest score",
+  "evaluation": "outer grouped 10-fold cross-validation repeated 5 times; each outer training part is calibrated with the identical rule and never sees the scans it is scored on",
+  "coverage_ci95": "bootstrap over groups, 4000 resamples",
+  "pipeline": "training-fold medians, standard scaler, random forest with the served settings",
+  "forest": {
+   "n_estimators": 100,
+   "max_depth": 7,
+   "max_features": 1.0,
+   "min_samples_leaf": 1,
+   "min_samples_split": 2,
+   "bootstrap": true,
+   "random_state": 42
+  },
+  "n_features": 88,
+  "folds": 10,
+  "calibration_repeats": 10,
+  "outer_repeats": 5,
+  "seeds": {
+   "calibration": 1000,
+   "outer": 0,
+   "bootstrap": 7
+  }
+ },
+ "served_level": 0.9,
+ "levels": [
+  {
+   "nominal": 0.8,
+   "half_width": 3.4541,
+   "measured": {
+    "coverage": 0.8139,
+    "coverage_ci95": [
+     0.7487,
+     0.8739
+    ],
+    "coverage_per_fold": {
+     "min": 0.5789,
+     "median": 0.8,
+     "max": 1.0,
+     "n_folds": 50
+    },
+    "coverage_coded_clients": 0.6691,
+    "coverage_coded_clients_ci95": [
+     0.5368,
+     0.8038
+    ],
+    "coverage_unidentified_scans": 0.8913,
+    "mean_width": 6.8295
+   }
+  },
+  {
+   "nominal": 0.9,
+   "half_width": 4.7576,
+   "measured": {
+    "coverage": 0.8987,
+    "coverage_ci95": [
+     0.8461,
+     0.9423
+    ],
+    "coverage_per_fold": {
+     "min": 0.6471,
+     "median": 0.9333,
+     "max": 1.0,
+     "n_folds": 50
+    },
+    "coverage_coded_clients": 0.8509,
+    "coverage_coded_clients_ci95": [
+     0.741,
+     0.9472
+    ],
+    "coverage_unidentified_scans": 0.9243,
+    "mean_width": 9.2299
+   }
+  }
+ ],
+ "considered": {
+  "scaled_by_tree_spread": {
+   "description": "residual divided by the tree spread plus its median; not served, because it is barely narrower at the same coverage",
+   "levels": [
+    {
+     "nominal": 0.8,
+     "measured": {
+      "coverage": 0.8127,
+      "coverage_ci95": [
+       0.7466,
+       0.8744
+      ],
+      "coverage_per_fold": {
+       "min": 0.5789,
+       "median": 0.8125,
+       "max": 1.0,
+       "n_folds": 50
+      },
+      "coverage_coded_clients": 0.6618,
+      "coverage_coded_clients_ci95": [
+       0.5296,
+       0.8
+      ],
+      "coverage_unidentified_scans": 0.8932,
+      "mean_width": 6.1543
+     }
+    },
+    {
+     "nominal": 0.9,
+     "measured": {
+      "coverage": 0.9013,
+      "coverage_ci95": [
+       0.8506,
+       0.9452
+      ],
+      "coverage_per_fold": {
+       "min": 0.6471,
+       "median": 0.9333,
+       "max": 1.0,
+       "n_folds": 50
+      },
+      "coverage_coded_clients": 0.8618,
+      "coverage_coded_clients_ci95": [
+       0.7639,
+       0.95
+      ],
+      "coverage_unidentified_scans": 0.9223,
+      "mean_width": 9.1637
+     }
+    }
+   ]
+  },
+  "average_for_everyone": {
+   "description": "the same procedure around the mean age gap of the training part, without the model",
+   "levels": [
+    {
+     "nominal": 0.8,
+     "half_width": 5.4801,
+     "measured": {
+      "coverage": 0.8949,
+      "coverage_ci95": [
+       0.8481,
+       0.9376
+      ],
+      "coverage_per_fold": {
+       "min": 0.4706,
+       "median": 0.9333,
+       "max": 1.0,
+       "n_folds": 50
+      },
+      "coverage_coded_clients": 0.92,
+      "coverage_coded_clients_ci95": [
+       0.8542,
+       0.9731
+      ],
+      "coverage_unidentified_scans": 0.8816,
+      "mean_width": 10.8564
+     }
+    },
+    {
+     "nominal": 0.9,
+     "half_width": 5.5605,
+     "measured": {
+      "coverage": 0.9241,
+      "coverage_ci95": [
+       0.8797,
+       0.9618
+      ],
+      "coverage_per_fold": {
+       "min": 0.8125,
+       "median": 0.9333,
+       "max": 1.0,
+       "n_folds": 50
+      },
+      "coverage_coded_clients": 1.0,
+      "coverage_coded_clients_ci95": [
+       1.0,
+       1.0
+      ],
+      "coverage_unidentified_scans": 0.8835,
+      "mean_width": 11.1187
+     }
+    }
+   ]
+  }
+ },
+ "data": {
+  "n_scans": 158,
+  "n_coded_clients": 52,
+  "n_coded_scans": 55,
+  "n_unidentified_scans": 103,
+  "age_gap_sd": 3.3032
+ },
+ "scikit_learn": "1.8.0",
+ "date": "2026-11-27",
+ "git_sha": "73d7fd1"
+}

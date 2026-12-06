@@ -1,0 +1,18 @@
+/node_modules
+/.next/
+/.next-outage/
+/out/
+/coverage
+/test-results/
+/playwright-report/
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+# Written by `next dev` for coding agents; not part of the app.
+/AGENTS.md
+/CLAUDE.md

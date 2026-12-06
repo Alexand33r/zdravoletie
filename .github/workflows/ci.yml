@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  python:
+    name: API and core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            api/requirements.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Generated files are current
+        run: |
+          python scripts/export_openapi.py --check
+          python scripts/build_demo_population.py --check
+      # pdftotext, for the test that reads the printed report back.
+      - name: Install poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      # Tests marked private_data need the centre exports and skip here.
+      - name: Tests
+        run: pytest
+
+  web:
+    name: Web checks
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: API types match the OpenAPI document
+        run: |
+          npm run api:types
+          git diff --exit-code -- src/lib/api/schema.d.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test
+
+  e2e:
+    name: End to end
+    runs-on: ubuntu-24.04
+    needs: [python, web]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: api/requirements.txt
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -r api/requirements.txt
+      - run: npm ci
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      # The site prerenders its data pages, so the build needs the API up.
+      - name: Build the site against a running API
+        run: |
+          python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 &
+          api_pid=$!
+          timeout 90 bash -c 'until curl -sf http://127.0.0.1:8000/healthz > /dev/null; do sleep 1; done'
+          npm --prefix web run build
+          kill "$api_pid"
+        env:
+          MPLBACKEND: Agg
+          API_URL: http://127.0.0.1:8000
+      - name: Playwright
+        run: npm run test:e2e
+        working-directory: web
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            web/playwright-report
+            web/test-results
+          retention-days: 7
+
+  image:
+    name: API image
+    runs-on: ubuntu-24.04
+    needs: python
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: docker build -f api/Dockerfile --build-arg GIT_SHA=${GITHUB_SHA::7} -t zdravoletie-api .
+      - name: The container answers and serves no centre data
+        run: |
+          docker run -d --name api -p 8000:8000 zdravoletie-api
+          timeout 90 bash -c 'until curl -sf http://127.0.0.1:8000/healthz > /dev/null; do sleep 1; done'
+          curl -sf http://127.0.0.1:8000/meta | python -c "import json,sys; meta = json.load(sys.stdin); assert meta['dataset']['kind'] == 'synthetic_demo', meta['dataset']"
+          docker rm -f api

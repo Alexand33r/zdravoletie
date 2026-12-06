@@ -1,0 +1,359 @@
+{
+ "description": "Mean absolute SHAP value per feature over the 158 study records (TreeExplainer on the deployed model). Aggregate only.",
+ "n_records": 158,
+ "base_value": 0.7773103448275862,
+ "ranking": [
+  {
+   "feature": "wc",
+   "mean_abs_shap": 0.6912466661429773
+  },
+  {
+   "feature": "aerobicGoal",
+   "mean_abs_shap": 0.3096558049914185
+  },
+  {
+   "feature": "agility",
+   "mean_abs_shap": 0.176367852188198
+  },
+  {
+   "feature": "inFat",
+   "mean_abs_shap": 0.16214250235520664
+  },
+  {
+   "feature": "r20LeftLeg",
+   "mean_abs_shap": 0.15433852241714685
+  },
+  {
+   "feature": "bmi",
+   "mean_abs_shap": 0.1507128237945094
+  },
+  {
+   "feature": "weightControl",
+   "mean_abs_shap": 0.13350710869634935
+  },
+  {
+   "feature": "fatControl",
+   "mean_abs_shap": 0.12550785626426791
+  },
+  {
+   "feature": "sportLevel",
+   "mean_abs_shap": 0.07495405284545839
+  },
+  {
+   "feature": "height",
+   "mean_abs_shap": 0.05300153817674341
+  },
+  {
+   "feature": "front_right_leg_angle",
+   "mean_abs_shap": 0.05073201150123515
+  },
+  {
+   "feature": "fatTrunk",
+   "mean_abs_shap": 0.046644247441949206
+  },
+  {
+   "feature": "trunk_limb_fat_ratio",
+   "mean_abs_shap": 0.04501516271734855
+  },
+  {
+   "feature": "muscle",
+   "mean_abs_shap": 0.0440302415443234
+  },
+  {
+   "feature": "muscleControl",
+   "mean_abs_shap": 0.04209202330562515
+  },
+  {
+   "feature": "r20RightArm",
+   "mean_abs_shap": 0.04177968224097266
+  },
+  {
+   "feature": "r20Trunk",
+   "mean_abs_shap": 0.04131910416475212
+  },
+  {
+   "feature": "fatLeftLeg",
+   "mean_abs_shap": 0.03749260948319102
+  },
+  {
+   "feature": "fatRightLeg",
+   "mean_abs_shap": 0.0365235011405577
+  },
+  {
+   "feature": "bodyShape",
+   "mean_abs_shap": 0.0298248653175607
+  },
+  {
+   "feature": "vitalCapacity",
+   "mean_abs_shap": 0.029626791981589573
+  },
+  {
+   "feature": "r20RightLeg",
+   "mean_abs_shap": 0.027729249651437127
+  },
+  {
+   "feature": "shank",
+   "mean_abs_shap": 0.02665901234880527
+  },
+  {
+   "feature": "restingHeartRate",
+   "mean_abs_shap": 0.0259579445752938
+  },
+  {
+   "feature": "upper_lower_muscle_ratio",
+   "mean_abs_shap": 0.025305756077154858
+  },
+  {
+   "feature": "r20LeftArm",
+   "mean_abs_shap": 0.024398713669720712
+  },
+  {
+   "feature": "armDim",
+   "mean_abs_shap": 0.022939355901370508
+  },
+  {
+   "feature": "r100RightLeg",
+   "mean_abs_shap": 0.022170277418854824
+  },
+  {
+   "feature": "water",
+   "mean_abs_shap": 0.022033952270411813
+  },
+  {
+   "feature": "waist",
+   "mean_abs_shap": 0.020257894394633113
+  },
+  {
+   "feature": "r100LeftArm",
+   "mean_abs_shap": 0.019790766099732682
+  },
+  {
+   "feature": "balanceAngle",
+   "mean_abs_shap": 0.01942399303411456
+  },
+  {
+   "feature": "head",
+   "mean_abs_shap": 0.0169245264213109
+  },
+  {
+   "feature": "thigh",
+   "mean_abs_shap": 0.01670880213206958
+  },
+  {
+   "feature": "hips",
+   "mean_abs_shap": 0.016107993711131512
+  },
+  {
+   "feature": "aggregated_postural_index",
+   "mean_abs_shap": 0.015631805727518017
+  },
+  {
+   "feature": "r100LeftLeg",
+   "mean_abs_shap": 0.015137772110768777
+  },
+  {
+   "feature": "fatRightArm",
+   "mean_abs_shap": 0.014015215154966757
+  },
+  {
+   "feature": "bone",
+   "mean_abs_shap": 0.013445455603339094
+  },
+  {
+   "feature": "subFat",
+   "mean_abs_shap": 0.013430930253587112
+  },
+  {
+   "feature": "protein",
+   "mean_abs_shap": 0.013309931975317857
+  },
+  {
+   "feature": "front_left_leg_angle",
+   "mean_abs_shap": 0.013097491921898472
+  },
+  {
+   "feature": "thighDim",
+   "mean_abs_shap": 0.012891288916102592
+  },
+  {
+   "feature": "frontHeadRisk",
+   "mean_abs_shap": 0.012823220582499462
+  },
+  {
+   "feature": "armSpan",
+   "mean_abs_shap": 0.012315767166999026
+  },
+  {
+   "feature": "lowerBody",
+   "mean_abs_shap": 0.01215297320810324
+  },
+  {
+   "feature": "footLength",
+   "mean_abs_shap": 0.012045538517522332
+  },
+  {
+   "feature": "r100RightArm",
+   "mean_abs_shap": 0.01086678613127204
+  },
+  {
+   "feature": "shoulderWidth",
+   "mean_abs_shap": 0.01013022962562159
+  },
+  {
+   "feature": "perfectWeight",
+   "mean_abs_shap": 0.009948480229049938
+  },
+  {
+   "feature": "caloriesInput",
+   "mean_abs_shap": 0.00961419236249256
+  },
+  {
+   "feature": "r100Trunk",
+   "mean_abs_shap": 0.009505962631410363
+  },
+  {
+   "feature": "weight",
+   "mean_abs_shap": 0.009439146338357159
+  },
+  {
+   "feature": "muscleRightArm",
+   "mean_abs_shap": 0.008681855034559928
+  },
+  {
+   "feature": "muscle_fat_ratio",
+   "mean_abs_shap": 0.008573849043642992
+  },
+  {
+   "feature": "occipitalSpace",
+   "mean_abs_shap": 0.008526284738039111
+  },
+  {
+   "feature": "side_left_leg_angle",
+   "mean_abs_shap": 0.00833657272812696
+  },
+  {
+   "feature": "bmr",
+   "mean_abs_shap": 0.008333389513583514
+  },
+  {
+   "feature": "side_right_leg_angle",
+   "mean_abs_shap": 0.008246398059733494
+  },
+  {
+   "feature": "sportGoal",
+   "mean_abs_shap": 0.008246397461353588
+  },
+  {
+   "feature": "fatLeftArm",
+   "mean_abs_shap": 0.008157523258132703
+  },
+  {
+   "feature": "upperBody",
+   "mean_abs_shap": 0.00681842162041987
+  },
+  {
+   "feature": "bodyShapeRisk",
+   "mean_abs_shap": 0.006807952772781297
+  },
+  {
+   "feature": "muscleLeftLeg",
+   "mean_abs_shap": 0.006787390433996622
+  },
+  {
+   "feature": "sportSafeRisk",
+   "mean_abs_shap": 0.006785131713193151
+  },
+  {
+   "feature": "fat",
+   "mean_abs_shap": 0.00658000422257764
+  },
+  {
+   "feature": "anaGoal",
+   "mean_abs_shap": 0.00626974840723423
+  },
+  {
+   "feature": "enduGoal",
+   "mean_abs_shap": 0.0060531021627429965
+  },
+  {
+   "feature": "heartFun",
+   "mean_abs_shap": 0.005857519964949453
+  },
+  {
+   "feature": "bloodMaxPressure",
+   "mean_abs_shap": 0.005375735041321049
+  },
+  {
+   "feature": "muscleRightLeg",
+   "mean_abs_shap": 0.004941864245939865
+  },
+  {
+   "feature": "bloodOxygen",
+   "mean_abs_shap": 0.004615668986026934
+  },
+  {
+   "feature": "muscleLeftArm",
+   "mean_abs_shap": 0.003971308727684495
+  },
+  {
+   "feature": "front_shoulder_angle",
+   "mean_abs_shap": 0.003782012957087826
+  },
+  {
+   "feature": "headRisk",
+   "mean_abs_shap": 0.003477811235721493
+  },
+  {
+   "feature": "postureRisk",
+   "mean_abs_shap": 0.003340500261781773
+  },
+  {
+   "feature": "muscleTrunk",
+   "mean_abs_shap": 0.0033100676812343457
+  },
+  {
+   "feature": "pelvisRisk",
+   "mean_abs_shap": 0.00264360255847423
+  },
+  {
+   "feature": "shoulderRisk",
+   "mean_abs_shap": 0.002162648521687147
+  },
+  {
+   "feature": "side_hunchback_risk",
+   "mean_abs_shap": 0.002115417418420337
+  },
+  {
+   "feature": "humpbackRisk",
+   "mean_abs_shap": 0.0007935055101305388
+  },
+  {
+   "feature": "bloodMinPressure",
+   "mean_abs_shap": 0.00031710637579704533
+  },
+  {
+   "feature": "rightVision",
+   "mean_abs_shap": 0.00029779389025626023
+  },
+  {
+   "feature": "balance",
+   "mean_abs_shap": 0.00024392846328336233
+  },
+  {
+   "feature": "leftVision",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "spineRisk",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "kneeRisk",
+   "mean_abs_shap": 0.0
+  },
+  {
+   "feature": "sex_encoded",
+   "mean_abs_shap": 0.0
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+  "label": "LASSO diagnostic on G1 with sentinel value fix applied (61 features), run 2026-08-08",
+  "description": "Re-run of results/lasso_g1_analysis.json with USE_SENTINEL_FIX=True set in-process (app_utils.py on disk unchanged). sportSafeRisk/sportLevel -1 sentinels replaced with NaN + per-fold median imputation, plus sportSafeRisk_missing/sportLevel_missing indicator features added -- 59 base G1 v2 features + 2 indicators = 61 total. Final step in the multicollinearity investigation before moving to HistGradientBoosting hyperparameter tuning. Diagnostic/experimental only -- production model, model_features.json, and all source files are unchanged on disk.",
+  "sentinel_fix_verification": {
+    "n_sentinel_before_fix": {
+      "sportSafeRisk": 58,
+      "sportLevel": 111
+    },
+    "n_sentinel_after_fix": {
+      "sportSafeRisk": 0,
+      "sportLevel": 0
+    }
+  },
+  "protocol": {
+    "n_cv_splits": 30,
+    "test_size": 0.2,
+    "group_column": "name",
+    "random_seed": 42,
+    "n_features": 61,
+    "features": [
+      "agility",
+      "armDim",
+      "armSpan",
+      "balance",
+      "balanceAngle",
+      "bloodMaxPressure",
+      "bloodMinPressure",
+      "bloodOxygen",
+      "bmi",
+      "bmr",
+      "bodyShape",
+      "bodyShapeRisk",
+      "bone",
+      "caloriesInput",
+      "fat",
+      "fatControl",
+      "fatLeftArm",
+      "fatLeftLeg",
+      "fatRightArm",
+      "fatRightLeg",
+      "fatTrunk",
+      "footLength",
+      "head",
+      "heartFun",
+      "height",
+      "hips",
+      "inFat",
+      "leftVision",
+      "lowerBody",
+      "muscle",
+      "muscleControl",
+      "muscleLeftArm",
+      "muscleLeftLeg",
+      "muscleRightArm",
+      "muscleRightLeg",
+      "muscleTrunk",
+      "muscle_fat_ratio",
+      "occipitalSpace",
+      "perfectWeight",
+      "protein",
+      "restingHeartRate",
+      "rightVision",
+      "sex_encoded",
+      "shank",
+      "shoulderWidth",
+      "sportLevel",
+      "sportSafeRisk",
+      "subFat",
+      "thigh",
+      "thighDim",
+      "trunk_limb_fat_ratio",
+      "upperBody",
+      "upper_lower_muscle_ratio",
+      "vitalCapacity",
+      "waist",
+      "water",
+      "wc",
+      "weight",
+      "weightControl",
+      "sportSafeRisk_missing",
+      "sportLevel_missing"
+    ],
+    "alpha_grid": "np.logspace(-3, 1, 50)",
+    "lasso_cv_inner_folds": 5,
+    "imputation": "per-fold training-set median (post sentinel-fix NaN), fillna(0) fallback",
+    "scaling": "StandardScaler, fit on training fold only"
+  },
+  "per_fold": [
+    {
+      "split": 0,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 3.490794899882472,
+      "rmse": 4.149213345906824,
+      "r2": -1.461505215638638,
+      "n_test": 13
+    },
+    {
+      "split": 1,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.006544035062137,
+      "rmse": 2.7040797641246197,
+      "r2": 0.048647600149957504,
+      "n_test": 11
+    },
+    {
+      "split": 2,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 3.412497108857683,
+      "rmse": 4.0219307346598985,
+      "r2": -1.1525445944991524,
+      "n_test": 13
+    },
+    {
+      "split": 3,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 2.3324617313586957,
+      "rmse": 3.0570724629096704,
+      "r2": -0.30279808440224953,
+      "n_test": 11
+    },
+    {
+      "split": 4,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 1.5802119483909634,
+      "rmse": 2.210647290844281,
+      "r2": -0.10734519622954353,
+      "n_test": 11
+    },
+    {
+      "split": 5,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.6054681415470324,
+      "rmse": 3.508561709634743,
+      "r2": -0.7452943713785625,
+      "n_test": 13
+    },
+    {
+      "split": 6,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 1.6904489493637156,
+      "rmse": 2.2776984466806165,
+      "r2": -0.07858614415011433,
+      "n_test": 11
+    },
+    {
+      "split": 7,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.6999717747388363,
+      "rmse": 3.2459309504324643,
+      "r2": -0.08776808526623148,
+      "n_test": 11
+    },
+    {
+      "split": 8,
+      "alpha": 0.0079060432109077,
+      "n_features_kept": 31,
+      "n_features_total": 61,
+      "mae": 5.522408888522179,
+      "rmse": 6.869008183035249,
+      "r2": -4.165765397257738,
+      "n_test": 113
+    },
+    {
+      "split": 9,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.758319219736,
+      "rmse": 3.4873752676913115,
+      "r2": -0.4515126253899382,
+      "n_test": 13
+    },
+    {
+      "split": 10,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 7,
+      "n_features_total": 61,
+      "mae": 3.0949951367451236,
+      "rmse": 3.730483210719808,
+      "r2": -1.2879036728817206,
+      "n_test": 11
+    },
+    {
+      "split": 11,
+      "alpha": 0.19306977288832497,
+      "n_features_kept": 8,
+      "n_features_total": 61,
+      "mae": 5.403988138983643,
+      "rmse": 6.450699374510263,
+      "r2": -4.1774163446387975,
+      "n_test": 113
+    },
+    {
+      "split": 12,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.868286525262869,
+      "rmse": 3.6169006037568456,
+      "r2": -0.7945234790504638,
+      "n_test": 13
+    },
+    {
+      "split": 13,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 2.066425530511718,
+      "rmse": 2.830124162745136,
+      "r2": -0.018027243658631065,
+      "n_test": 11
+    },
+    {
+      "split": 14,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 1.416873021756119,
+      "rmse": 2.1697543053707036,
+      "r2": 0.11545359747416295,
+      "n_test": 11
+    },
+    {
+      "split": 15,
+      "alpha": 0.2811768697974228,
+      "n_features_kept": 8,
+      "n_features_total": 61,
+      "mae": 3.562618810198917,
+      "rmse": 4.009321975863232,
+      "r2": -0.7083036381432752,
+      "n_test": 12
+    },
+    {
+      "split": 16,
+      "alpha": 0.2811768697974228,
+      "n_features_kept": 7,
+      "n_features_total": 61,
+      "mae": 2.507720460133295,
+      "rmse": 3.1233107480830213,
+      "r2": -0.24774151534883893,
+      "n_test": 11
+    },
+    {
+      "split": 17,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 2.484281001669451,
+      "rmse": 3.1724847487778005,
+      "r2": -0.2452186065731663,
+      "n_test": 11
+    },
+    {
+      "split": 18,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 1.7793713750026934,
+      "rmse": 2.6603032235096746,
+      "r2": -0.1993596668948625,
+      "n_test": 11
+    },
+    {
+      "split": 19,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 1.6514089206817488,
+      "rmse": 2.2372083471682798,
+      "r2": 0.11974237816079858,
+      "n_test": 11
+    },
+    {
+      "split": 20,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.2211312011139124,
+      "rmse": 2.9137208474813097,
+      "r2": -0.15682665588143152,
+      "n_test": 11
+    },
+    {
+      "split": 21,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.7342664410491304,
+      "rmse": 3.431884345560319,
+      "r2": -0.33408397939680623,
+      "n_test": 13
+    },
+    {
+      "split": 22,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.3522115215275394,
+      "rmse": 2.9953167021187284,
+      "r2": -0.39179817905764214,
+      "n_test": 11
+    },
+    {
+      "split": 23,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.8443397874130607,
+      "rmse": 3.571036375265463,
+      "r2": -0.6527138298284338,
+      "n_test": 13
+    },
+    {
+      "split": 24,
+      "alpha": 0.2811768697974228,
+      "n_features_kept": 7,
+      "n_features_total": 61,
+      "mae": 2.64279673682365,
+      "rmse": 3.391436977630866,
+      "r2": -0.5925631224488901,
+      "n_test": 12
+    },
+    {
+      "split": 25,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 5,
+      "n_features_total": 61,
+      "mae": 2.313183166377004,
+      "rmse": 3.0463324777847514,
+      "r2": -0.34963597282445713,
+      "n_test": 11
+    },
+    {
+      "split": 26,
+      "alpha": 0.5963623316594643,
+      "n_features_kept": 3,
+      "n_features_total": 61,
+      "mae": 4.017465698163571,
+      "rmse": 4.962519071252757,
+      "r2": -1.4090923395221937,
+      "n_test": 116
+    },
+    {
+      "split": 27,
+      "alpha": 0.4094915062380423,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 1.5107232688541528,
+      "rmse": 2.1656365570951333,
+      "r2": 0.14276769578753723,
+      "n_test": 11
+    },
+    {
+      "split": 28,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 2.1395806275017453,
+      "rmse": 2.75437225219205,
+      "r2": -0.13330190980383483,
+      "n_test": 11
+    },
+    {
+      "split": 29,
+      "alpha": 0.3393221771895326,
+      "n_features_kept": 6,
+      "n_features_total": 61,
+      "mae": 2.2260037059756113,
+      "rmse": 3.0728137472723573,
+      "r2": -0.3162491974384154,
+      "n_test": 11
+    }
+  ],
+  "alpha_summary": {
+    "mean": 0.3612,
+    "std": 0.0959,
+    "ci_lower": 0.3254,
+    "ci_upper": 0.3971
+  },
+  "n_features_kept_summary": {
+    "mean": 6.5,
+    "median": 5.5,
+    "std": 4.74,
+    "min": 3,
+    "max": 31
+  },
+  "aggregate_metrics": {
+    "MAE": {
+      "mean": 2.6646,
+      "std": 0.9913,
+      "ci_lower": 2.2944,
+      "ci_upper": 3.0347
+    },
+    "RMSE": {
+      "mean": 3.3946,
+      "std": 1.0993,
+      "ci_lower": 2.9841,
+      "ci_upper": 3.8051
+    },
+    "R2": {
+      "mean": -0.6714,
+      "std": 1.0491,
+      "ci_lower": -1.0631,
+      "ci_upper": -0.2796
+    }
+  },
+  "feature_consistency_ranking": [
+    {
+      "feature": "sportLevel_missing",
+      "pct_folds_kept": 100.0,
+      "n_folds_kept": 30
+    },
+    {
+      "feature": "fatControl",
+      "pct_folds_kept": 93.33,
+      "n_folds_kept": 28
+    },
+    {
+      "feature": "inFat",
+      "pct_folds_kept": 90.0,
+      "n_folds_kept": 27
+    },
+    {
+      "feature": "muscleControl",
+      "pct_folds_kept": 90.0,
+      "n_folds_kept": 27
+    },
+    {
+      "feature": "wc",
+      "pct_folds_kept": 90.0,
+      "n_folds_kept": 27
+    },
+    {
+      "feature": "footLength",
+      "pct_folds_kept": 40.0,
+      "n_folds_kept": 12
+    },
+    {
+      "feature": "bmi",
+      "pct_folds_kept": 23.33,
+      "n_folds_kept": 7
+    },
+    {
+      "feature": "bodyShape",
+      "pct_folds_kept": 10.0,
+      "n_folds_kept": 3
+    },
+    {
+      "feature": "perfectWeight",
+      "pct_folds_kept": 10.0,
+      "n_folds_kept": 3
+    },
+    {
+      "feature": "agility",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "bodyShapeRisk",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "fatLeftArm",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "head",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "shank",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "sportLevel",
+      "pct_folds_kept": 6.67,
+      "n_folds_kept": 2
+    },
+    {
+      "feature": "armSpan",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "balanceAngle",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "bmr",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "bone",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "caloriesInput",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "fatRightLeg",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "height",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "muscleRightLeg",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "muscle_fat_ratio",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "occipitalSpace",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "rightVision",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "sex_encoded",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "thigh",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "trunk_limb_fat_ratio",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "upperBody",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "upper_lower_muscle_ratio",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "vitalCapacity",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "weightControl",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "sportSafeRisk_missing",
+      "pct_folds_kept": 3.33,
+      "n_folds_kept": 1
+    },
+    {
+      "feature": "armDim",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "balance",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "bloodMaxPressure",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "bloodMinPressure",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "bloodOxygen",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "fat",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "fatLeftLeg",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "fatRightArm",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "fatTrunk",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "heartFun",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "hips",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "leftVision",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "lowerBody",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "muscle",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "muscleLeftArm",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "muscleLeftLeg",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "muscleRightArm",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "muscleTrunk",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "protein",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "restingHeartRate",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "shoulderWidth",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "sportSafeRisk",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "subFat",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "thighDim",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "waist",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "water",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    },
+    {
+      "feature": "weight",
+      "pct_folds_kept": 0.0,
+      "n_folds_kept": 0
+    }
+  ],
+  "comparison_to_original_and_baseline": {
+    "sportLevel_retention": {
+      "before_sentinel_fix_pct": 100.0,
+      "after_sentinel_fix_pct": 6.67,
+      "drop_in_percentage_points": 93.33
+    },
+    "missingness_indicators": {
+      "sportSafeRisk_missing_pct_kept": 3.33,
+      "sportLevel_missing_pct_kept": 100.0
+    },
+    "mae_comparison": {
+      "lasso_sentinel_fixed": {
+        "mean": 2.6646,
+        "std": 0.9913,
+        "ci_lower": 2.2944,
+        "ci_upper": 3.0347
+      },
+      "lasso_original_unfixed": {
+        "mean": 2.6337,
+        "ci_lower": 2.2523,
+        "ci_upper": 3.0151
+      },
+      "baseline_ridge_88_features": {
+        "mean": 2.4767
+      }
+    },
+    "wilcoxon_sentinel_fixed_vs_original_unfixed_lasso": {
+      "wilcoxon_stat": 94.0,
+      "p_value": 0.003475,
+      "significant_at_alpha_0_05": true
+    },
+    "wilcoxon_sentinel_fixed_vs_baseline_ridge": {
+      "wilcoxon_stat": 128.0,
+      "p_value": 0.030985,
+      "significant_at_alpha_0_05": true
+    }
+  }
+}

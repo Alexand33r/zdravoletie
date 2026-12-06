@@ -1,0 +1,38 @@
+[project]
+name = "zdravoletie"
+version = "2.0.0"
+description = "Surrogate model and explanation service for the Anovator bodyAge score"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = [
+    "private_data: needs the centre exports in data/private (skipped when absent)",
+    "slow: takes over 30 seconds; part of the default run, left out with -m 'not slow'",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore:.*ScriptRunContext.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# The research scripts are kept as they were for the thesis. core/ holds
+# functions moved verbatim, so only the new modules are held to the full rule set.
+extend-exclude = ["research", "tests/legacy_reference.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"core/features.py" = ["E221", "E225", "E241"]
+"core/inference.py" = ["E221", "E241"]
+"core/validation.py" = ["E221"]
+"core/labels.py" = ["E241"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "api"]

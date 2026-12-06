@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/*
+  Design tokens.
+  One saturated brand colour (forest ink). Depth comes from tinted layers,
+  never from box shadows.
+*/
+@theme {
+  --color-ink: #0f3e17;
+  --color-ink-deep: #0c2f10;
+  --color-paper: #fffefc;
+  --color-keylime: #e1f4df;
+  --color-sage: #b1dbb8;
+  --color-mint: #cfe7d3;
+  --color-slate: #b6ced5;
+  --color-line: #efeeeb;
+  --color-line-strong: #dcdad4;
+  --color-text: #222222;
+  --color-muted: #5b5f5a;
+  --color-faint: #6c706a;
+
+  /* Chart colours. Polarity pair validated for colour-blind separation on paper. */
+  --color-raise: #b5652b;
+  --color-lower: #2b7cab;
+  --color-seq-1: #8dc197;
+  --color-seq-2: #6baa77;
+  --color-seq-3: #4c9159;
+  --color-seq-4: #337843;
+  --color-seq-5: #1f5e2d;
+  --color-seq-6: #0f3e17;
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container: 76rem;
+}
+
+/* Font stacks reference the variables that next/font sets on <html>. */
+@theme inline {
+  --font-display: var(--font-cormorant-latin), var(--font-cormorant-cyrillic), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter-latin), var(--font-inter-cyrillic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss03";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    text-wrap: balance;
+    /* Cormorant defaults to old-style figures, where 100 reads as "ioo". */
+    font-variant-numeric: lining-nums;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-ink-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  [role="button"],
+  a,
+  summary,
+  label[for],
+  input[type="range"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Small uppercase label that sits above headings and figures. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .display-xl {
+    font-size: clamp(2.75rem, 7.2vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .display-lg {
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .display-md {
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+  }
+  .display-sm {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  /* Numerals that line up in columns and on axes. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cormorant defaults to old-style figures, where 001 reads as letters. */
+  .lining {
+    font-variant-numeric: lining-nums;
+  }
+
+  .card {
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+  }
+  .card-tint {
+    border-radius: var(--radius-card);
+    background: var(--color-keylime);
+  }
+
+  .link-quiet {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+    border: 0;
+  }
+}
+
+/* Range inputs share one look across browsers. */
+@layer components {
+  .scroll-x {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sage) transparent;
+  }
+}
+
+/* ── View transitions ─────────────────────────────────────────────────────── */
+
+:root {
+  --vt-exit: 160ms;
+  --vt-enter: 240ms;
+  --vt-move: 460ms;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--vt-move);
+  animation-timing-function: var(--ease-out-soft);
+}
+
+::view-transition-old(.page-fade) {
+  animation: var(--vt-exit) ease-out both vt-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation: var(--vt-enter) ease-out var(--vt-exit) both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ── Reveal on scroll ─────────────────────────────────────────────────────── */
+
+/*
+  Content is hidden only when it can also be shown again: motion is welcome and
+  scripts run. A browser that does not know the scripting feature skips the
+  whole block and shows everything at once.
+*/
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal] {
+    transition:
+      opacity 700ms var(--ease-out-soft) var(--reveal-delay, 0s),
+      transform 700ms var(--ease-out-soft) var(--reveal-delay, 0s);
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ── Reduced motion: everything is still there, nothing moves ─────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* A closed expander prints its content: paper cannot be opened. */
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+    block-size: auto !important;
+  }
+
+  /* A block still waiting to fade in on scroll prints as if it had. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* The phone helix drifts along its axis by half a turn, which reads as a slow turn about it. */
+@keyframes helix-drift {
+  from {
+    transform: translateX(-7%);
+  }
+  to {
+    transform: translateX(7%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.98);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}

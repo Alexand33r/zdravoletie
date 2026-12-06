@@ -1,0 +1,15 @@
+The MIT licence in LICENSE covers the source code in this repository, and
+nothing else.
+
+Not covered:
+
+- models/: the trained model, and aggregates derived from the centre's records.
+- Files in data/ that are derived from the centre's records, including the
+  synthetic populations.
+- results/: the outputs of the experiments.
+- docs/screenshots/.
+
+Anovator and bodyAge belong to their owner. This project is not affiliated with
+Anovator.
+
+The centre's records are not distributed.

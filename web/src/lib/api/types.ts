@@ -1,0 +1,33 @@
+import type { components } from "./schema";
+
+type Schemas = components["schemas"];
+
+export type Meta = Schemas["Meta"];
+export type FeatureMeta = Schemas["FeatureMeta"];
+export type InputRange = Schemas["InputRange"];
+export type Localized = Schemas["Localized"];
+export type Population = Schemas["Population"];
+export type PopulationPoint = Schemas["PopulationPoint"];
+export type FeatureColumn = Schemas["FeatureColumn"];
+export type ClientSummary = Schemas["ClientSummary"];
+export type ClientDetail = Schemas["ClientDetail"];
+export type Scan = Schemas["Scan"];
+export type Prediction = Schemas["Prediction"];
+export type Attribution = Schemas["Attribution"];
+export type ScanInput = Schemas["ScanInput"];
+export type PdfRequest = Schemas["PdfRequest"];
+export type PredictResponse = Schemas["PredictResponse"];
+export type ScenarioRequest = Schemas["ScenarioRequest"];
+export type ScenarioResponse = Schemas["ScenarioResponse"];
+export type RangeWarning = Schemas["RangeWarning"];
+export type ColumnCheck = Schemas["ColumnCheck"];
+export type Experiments = Schemas["Experiments"];
+export type Experiment = Schemas["Experiment"];
+export type ExperimentSummaryRow = Schemas["ExperimentSummaryRow"];
+export type ExperimentScoreRow = Schemas["ExperimentScoreRow"];
+export type ExperimentBaseline = Schemas["ExperimentBaseline"];
+export type HeldOutBaseline = Schemas["HeldOutBaseline"];
+export type SignificanceRow = Schemas["SignificanceRow"];
+export type StaffSession = Schemas["StaffSession"];
+export type LinkedScanResponse = Schemas["LinkedScanResponse"];
+export type Sex = "F" | "M";

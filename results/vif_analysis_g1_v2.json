@@ -1,0 +1,338 @@
+{
+  "label": "VIF diagnostic, G1 v2 (Anthropometric & Metabolic minus 4 Anovator-derived goal features, 59 features), post-goal-feature-removal, run 2026-08-05",
+  "description": "Re-run of the G1 VIF analysis after removing aerobicGoal, anaGoal, enduGoal, and sportGoal (config.FEATURES_ANOVATOR_DERIVED_GOALS) -- the 4 features that showed infinite VIF in results/vif_analysis_g1.json. Experimental pipeline only; production model_features.json and Experiment_3.py's original G1 definition are unchanged. Same protocol as the original run: median imputation and StandardScaler fit on the full 158 records, VIF computed natively via sklearn.LinearRegression (VIF_i = 1/(1-R_i^2)).",
+  "removed_features": [
+    "aerobicGoal",
+    "anaGoal",
+    "enduGoal",
+    "sportGoal"
+  ],
+  "protocol": {
+    "n_records": 158,
+    "n_features": 59,
+    "n_features_original_g1": 63,
+    "imputation": "median (fit on full 158 records, fillna(0) fallback)",
+    "scaling": "StandardScaler (fit on full 158 records)"
+  },
+  "vif_table_sorted_desc": [
+    {
+      "rank": 1,
+      "feature": "lowerBody",
+      "vif": 125436.5697
+    },
+    {
+      "rank": 2,
+      "feature": "shank",
+      "vif": 56604.1671
+    },
+    {
+      "rank": 3,
+      "feature": "thigh",
+      "vif": 28007.0691
+    },
+    {
+      "rank": 4,
+      "feature": "fatRightLeg",
+      "vif": 16230.0933
+    },
+    {
+      "rank": 5,
+      "feature": "fatLeftLeg",
+      "vif": 15940.2597
+    },
+    {
+      "rank": 6,
+      "feature": "waist",
+      "vif": 5892.5809
+    },
+    {
+      "rank": 7,
+      "feature": "muscleTrunk",
+      "vif": 3380.3948
+    },
+    {
+      "rank": 8,
+      "feature": "fat",
+      "vif": 2926.4477
+    },
+    {
+      "rank": 9,
+      "feature": "weight",
+      "vif": 2036.9895
+    },
+    {
+      "rank": 10,
+      "feature": "hips",
+      "vif": 1914.5779
+    },
+    {
+      "rank": 11,
+      "feature": "muscleLeftArm",
+      "vif": 1807.1032
+    },
+    {
+      "rank": 12,
+      "feature": "thighDim",
+      "vif": 1754.2909
+    },
+    {
+      "rank": 13,
+      "feature": "wc",
+      "vif": 1670.2139
+    },
+    {
+      "rank": 14,
+      "feature": "muscleLeftLeg",
+      "vif": 1534.2832
+    },
+    {
+      "rank": 15,
+      "feature": "subFat",
+      "vif": 1356.1268
+    },
+    {
+      "rank": 16,
+      "feature": "fatControl",
+      "vif": 1335.4932
+    },
+    {
+      "rank": 17,
+      "feature": "muscleRightArm",
+      "vif": 1133.8293
+    },
+    {
+      "rank": 18,
+      "feature": "muscleRightLeg",
+      "vif": 1130.5902
+    },
+    {
+      "rank": 19,
+      "feature": "weightControl",
+      "vif": 979.6068
+    },
+    {
+      "rank": 20,
+      "feature": "upperBody",
+      "vif": 818.1895
+    },
+    {
+      "rank": 21,
+      "feature": "armSpan",
+      "vif": 684.1331
+    },
+    {
+      "rank": 22,
+      "feature": "fatRightArm",
+      "vif": 596.0908
+    },
+    {
+      "rank": 23,
+      "feature": "upper_lower_muscle_ratio",
+      "vif": 462.0524
+    },
+    {
+      "rank": 24,
+      "feature": "fatLeftArm",
+      "vif": 446.2282
+    },
+    {
+      "rank": 25,
+      "feature": "bmi",
+      "vif": 427.9478
+    },
+    {
+      "rank": 26,
+      "feature": "water",
+      "vif": 388.2712
+    },
+    {
+      "rank": 27,
+      "feature": "protein",
+      "vif": 369.2195
+    },
+    {
+      "rank": 28,
+      "feature": "height",
+      "vif": 361.9702
+    },
+    {
+      "rank": 29,
+      "feature": "bmr",
+      "vif": 267.1916
+    },
+    {
+      "rank": 30,
+      "feature": "muscleControl",
+      "vif": 253.8009
+    },
+    {
+      "rank": 31,
+      "feature": "muscle",
+      "vif": 253.0822
+    },
+    {
+      "rank": 32,
+      "feature": "fatTrunk",
+      "vif": 136.8068
+    },
+    {
+      "rank": 33,
+      "feature": "armDim",
+      "vif": 118.2476
+    },
+    {
+      "rank": 34,
+      "feature": "perfectWeight",
+      "vif": 82.9464
+    },
+    {
+      "rank": 35,
+      "feature": "sex_encoded",
+      "vif": 53.0969
+    },
+    {
+      "rank": 36,
+      "feature": "caloriesInput",
+      "vif": 43.1869
+    },
+    {
+      "rank": 37,
+      "feature": "inFat",
+      "vif": 37.8868
+    },
+    {
+      "rank": 38,
+      "feature": "shoulderWidth",
+      "vif": 29.0998
+    },
+    {
+      "rank": 39,
+      "feature": "bone",
+      "vif": 27.7986
+    },
+    {
+      "rank": 40,
+      "feature": "muscle_fat_ratio",
+      "vif": 26.0253
+    },
+    {
+      "rank": 41,
+      "feature": "occipitalSpace",
+      "vif": 22.7022
+    },
+    {
+      "rank": 42,
+      "feature": "footLength",
+      "vif": 20.0323
+    },
+    {
+      "rank": 43,
+      "feature": "trunk_limb_fat_ratio",
+      "vif": 19.4836
+    },
+    {
+      "rank": 44,
+      "feature": "bodyShapeRisk",
+      "vif": 16.8623
+    },
+    {
+      "rank": 45,
+      "feature": "bloodOxygen",
+      "vif": 14.606
+    },
+    {
+      "rank": 46,
+      "feature": "heartFun",
+      "vif": 14.2288
+    },
+    {
+      "rank": 47,
+      "feature": "balanceAngle",
+      "vif": 12.6293
+    },
+    {
+      "rank": 48,
+      "feature": "balance",
+      "vif": 12.5115
+    },
+    {
+      "rank": 49,
+      "feature": "bodyShape",
+      "vif": 7.1734
+    },
+    {
+      "rank": 50,
+      "feature": "bloodMinPressure",
+      "vif": 5.7504
+    },
+    {
+      "rank": 51,
+      "feature": "bloodMaxPressure",
+      "vif": 5.3045
+    },
+    {
+      "rank": 52,
+      "feature": "sportLevel",
+      "vif": 5.1964
+    },
+    {
+      "rank": 53,
+      "feature": "leftVision",
+      "vif": 3.8863
+    },
+    {
+      "rank": 54,
+      "feature": "sportSafeRisk",
+      "vif": 3.7484
+    },
+    {
+      "rank": 55,
+      "feature": "head",
+      "vif": 2.6304
+    },
+    {
+      "rank": 56,
+      "feature": "restingHeartRate",
+      "vif": 2.5766
+    },
+    {
+      "rank": 57,
+      "feature": "rightVision",
+      "vif": 2.4399
+    },
+    {
+      "rank": 58,
+      "feature": "vitalCapacity",
+      "vif": 1.7959
+    },
+    {
+      "rank": 59,
+      "feature": "agility",
+      "vif": 1.6174
+    }
+  ],
+  "threshold_counts": {
+    "vif_gt_10": 48,
+    "vif_gt_5": 52,
+    "vif_gt_5_and_le_10": 4,
+    "vif_infinite": 0,
+    "total_features": 59
+  },
+  "comparison_to_original_g1": {
+    "original": {
+      "vif_gt_10": 52,
+      "vif_gt_5": 56,
+      "vif_gt_5_and_le_10": 4,
+      "total_features": 63,
+      "n_features": 63
+    },
+    "v2_post_removal": {
+      "vif_gt_10": 48,
+      "vif_gt_5": 52,
+      "vif_gt_5_and_le_10": 4,
+      "n_features": 59
+    },
+    "pct_gt_10_original": 82.5,
+    "pct_gt_10_v2": 81.4
+  }
+}

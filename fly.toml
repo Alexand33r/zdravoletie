@@ -1,0 +1,37 @@
+# Fly.io deployment of the API.  fly deploy --build-arg GIT_SHA=$(git rev-parse --short HEAD)
+app = "zdravoletie-api"
+primary_region = "fra"
+
+[build]
+  dockerfile = "api/Dockerfile"
+
+[env]
+  # Comma-separated list of browser origins allowed to call the API directly.
+  CORS_ALLOW_ORIGINS = "https://zdravoletie-app.vercel.app"
+  # Per client address and minute. Visitors of the site arrive through its /api
+  # rewrite and share the proxy's address, hence the generous general limit.
+  RATE_LIMIT_PER_MINUTE = "600"
+  PDF_RATE_LIMIT_PER_MINUTE = "20"
+  # Fly's proxy sets Fly-Client-IP on every request, so it can key the limits.
+  TRUST_FLY_CLIENT_IP = "true"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  # The machine stops when nobody is using it and starts on the next request,
+  # so an idle demo costs almost nothing. The site waits for it (see
+  # web/src/lib/api/wake.ts); a cold start takes about twenty seconds.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "45s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
